@@ -1,0 +1,157 @@
+# ============================================================================
+#  StateMarkers - messages.yml   (every text of the menus and player commands)
+#  MiniMessage format: <gold> <bold> <#ff8800> <gray> ...   Run /statemarkers reload after editing.
+#  Missing keys fall back to the built-in English text, so you may delete lines you don't change.
+#  <placeholders> in a text are filled in by the plugin - keep them when you translate.
+# ============================================================================
+
+cmd:
+  no-permission: "<red>You don't have permission to do that."
+  players-only: "<red>Only players can use this command."
+  usage: "<red>Usage: /<label> <white>lookup</white> | <white>top</white> | <white>mode</white> [default|silent|do_not_disturb|off]"
+  usage-admin: "<red>Usage: /<label> <white>lookup [player]</white> | <white>top</white> | <white>mode</white> | <white>reload</white> | <white>info</white> | <white>where</white>"
+  player-not-found: "<red>No history found for a player named <white><name></white>."
+  mode-set: "<gray>Region notifications set to <gold><mode></gold>."
+  mode-unknown: "<red>Unknown mode. Choose: <white>default</white>, <white>silent</white>, <white>do_not_disturb</white> or <white>off</white>."
+  db-error: "<red>The history database could not be read. Please tell an admin."
+
+prompt:
+  place: "<yellow>Type (part of) a <white>country name</white> in chat to search, or <white>cancel</white> to go back."
+  player: "<yellow>Type (part of) a <white>player name</white> in chat to search, or <white>cancel</white> to go back."
+  timeout: "<gray>Search cancelled."
+
+nav:
+  back: "<yellow>« Back"
+  back-lore: ["<gray>Go to the previous menu"]
+  home: "<gold>⌂ Home"
+  home-lore: ["<gray>Go to the first menu"]
+  loading: "<gray>Loading..."
+  no-results: "<red>Nothing found"
+  no-results-lore: ["<gray>Try another filter."]
+  page: "<white>Page <yellow><page></yellow> / <yellow><pages></yellow>"
+  page-lore: ["<gray>Total: <white><total>"]
+  prev: "<yellow>« Previous page"
+  next: "<yellow>Next page »"
+
+place:
+  wilderness-name: "International waters (wilderness)"
+  wilderness-lore:
+    - "<gray>Everything that lies outside"
+    - "<gray>of every country's borders."
+
+# ---- /statemarkers lookup ----------------------------------------------------
+lookup:
+  root-title: "<dark_gray>Visit log"
+  root-players: "<yellow>Choose a player"
+  root-players-lore: ["<gray>Look at the visits of one player."]
+  root-me: "<green>My visits"
+  root-me-lore: ["<gray>Your own border crossings."]
+  root-global: "<aqua>Everybody"
+  root-global-lore: ["<gray>The global list of all", "<gray>entries and exits."]
+
+players:
+  title: "<dark_gray>Choose a player"
+  name: "<white><player>"
+  lore:
+    - "<gray>Recorded visits: <white><visits>"
+    - "<gray>Last seen: <white><last-seen>"
+    - ""
+    - "<yellow>Click to see this player's visits"
+  sort: "<yellow>Sort order"
+  sort-lore-name: ["<gray>Currently: <white>by name", "", "<yellow>Click to sort by last seen"]
+  sort-lore-seen: ["<gray>Currently: <white>by last seen", "", "<yellow>Click to sort by name"]
+  search: "<yellow>Search player"
+  search-lore: ["<gray>Click, then type a name in chat."]
+  search-lore-active: ["<gray>Searching for: <white><query>", "", "<yellow>Click to search again", "<yellow>Right-click to clear"]
+
+visits:
+  title-player: "<dark_gray>Visits of <player>"
+  title-global: "<dark_gray>All visits"
+  item-name: "<gold><place>"
+  still-inside: "<green>still inside"
+  lore-player:
+    - "<gray>Player: <white><player>"
+  lore:
+    - "<gray>Entered: <white><enter>"
+    - "<gray>Left: <white><exit>"
+    - "<gray>Time spent: <white><duration>"
+    - ""
+    - "<yellow>Click for details"
+  player-filter: "<yellow>Player filter"
+  player-filter-lore: ["<gray>Showing: <white>everybody", "", "<yellow>Click, then type a player name"]
+  player-filter-lore-active: ["<gray>Showing: <white><player>", "", "<yellow>Click to pick another player", "<yellow>Right-click to show everybody"]
+  frame: "<yellow>Time frame"
+  frame-all: "All time"
+  frame-last: "Last <value>"
+  frame-line-on: "<green>▶ <label>"
+  frame-line-off: "<gray>   <label>"
+  frame-hint: ["", "<yellow>Click: next   Right-click: previous"]
+  search: "<yellow>Search country"
+  search-lore: ["<gray>Click, then type a country name in chat."]
+  search-lore-active: ["<gray>Searching for: <white><query>", "", "<yellow>Click to search again", "<yellow>Right-click to clear"]
+  sort: "<yellow>Order"
+  sort-lore-newest: ["<gray>Currently: <white>newest first", "", "<yellow>Click for oldest first"]
+  sort-lore-oldest: ["<gray>Currently: <white>oldest first", "", "<yellow>Click for newest first"]
+
+details:
+  title: "<dark_gray>Visit: <place>"
+  info: "<gold><place>"
+  info-lore: ["<gray>Visitor: <white><player>"]
+  enter: "<green>Entered"
+  enter-lore: ["<white><time>"]
+  exit: "<red>Left"
+  exit-lore: ["<white><time>"]
+  exit-open: "<yellow>Still inside"
+  exit-open-lore: ["<gray>This player has not left yet."]
+  clock: "<white><duration>"
+  clock-lore: ["<gray>Time spent in this visit", "<dark_gray>(hours:minutes:seconds)"]
+  clock-lore-open: ["<gray>Time spent so far", "<dark_gray>(hours:minutes:seconds)"]
+
+# ---- /statemarkers top ---------------------------------------------------------
+top:
+  picker-title: "<dark_gray>Leaderboard - choose a country"
+  title: "<dark_gray>Top 10: <place>"
+  place-name: "<gold><place>"
+  detail-line: "<gray><line>"
+  place-click: ["", "<yellow>Click to see the top 10 players"]
+  sort: "<yellow>Sort countries"
+  sort-line-on: "<green>▶ <label>"
+  sort-line-off: "<gray>   <label>"
+  sort-name-asc: "Name A-Z"
+  sort-name-desc: "Name Z-A"
+  sort-size-desc: "Size, largest first"
+  sort-size-asc: "Size, smallest first"
+  sort-hint: ["", "<yellow>Click: next   Right-click: previous"]
+  search: "<yellow>Search country"
+  search-lore: ["<gray>Click, then type a country name in chat."]
+  search-lore-active: ["<gray>Searching for: <white><query>", "", "<yellow>Click to search again", "<yellow>Right-click to clear"]
+  empty: "<red>Nobody has been here yet"
+  empty-lore: ["<gray>The leaderboard fills up as", "<gray>players visit this place."]
+  head-name-podium: "<gold>#<rank> <white><player>"
+  head-name: "<yellow>#<rank> <white><player>"
+  head-lore: ["<gray>Total time: <white><total>", "<gray>Visits: <white><visits>"]
+  pedestal-1: "<gold><bold>1st place"
+  pedestal-2: "<gray><bold>2nd place"
+  pedestal-3: "<#b87333><bold>3rd place"
+  me: "<green>You are <white>#<rank>"
+  me-lore: ["<gray>Total time: <white><total>", "<gray>Visits: <white><visits>"]
+  me-none: "<gray>You have not been here yet"
+  me-none-lore: ["<gray>Visit this place to get on the board!"]
+
+# ---- /statemarkers mode ----------------------------------------------------------
+mode:
+  title: "<dark_gray>Border notifications"
+  selected: ["<green>✔ Selected"]
+  select-hint: ["<yellow>Click to select"]
+  default:
+    name: "<gold>Default"
+    lore: ["<gray>Everything the server shows:", "<gray>messages, titles and sounds."]
+  silent:
+    name: "<aqua>Silent"
+    lore: ["<gray>Same as default,", "<gray>but without any sound."]
+  do_not_disturb:
+    name: "<yellow>Do not disturb"
+    lore: ["<gray>Only a short chat message.", "<gray>No title, no bar, no sound."]
+  "off":      # quoted on purpose: a bare off: is read as the boolean false by YAML 1.1
+    name: "<red>Off"
+    lore: ["<gray>You are told nothing.", "<gray>Your visits are still recorded."]
