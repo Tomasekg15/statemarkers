@@ -1,0 +1,180 @@
+# ============================================================================
+#  StateMarkers - config.yml
+#  After editing, run  /statemarkers reload  (no restart needed).
+#  Text uses MiniMessage:  <gold>  <bold>  <#ff8800>  <gradient:red:blue>...</gradient>
+#  (Menu texts are in messages.yml, country flags in flags.yml.)
+#  Placeholders:  <name> (region shown - the union's name if the country is in one)  <other> (the region you came from / go to)
+#                 <set> (marker-set id)  <marker> (marker id)  <player>
+# ============================================================================
+
+# ---- Where the markers come from -------------------------------------------
+# Point this at BlueMap's map config(s). Paths are relative to the server folder.
+# 'world' = the BUKKIT world name these markers belong to (what /mv list or the world folder shows).
+# If you leave it out, the "world:" value of the BlueMap file is used - set it explicitly for nether/end maps.
+sources:
+  - path: "plugins/BlueMap/maps/world.conf"
+    world: "world"
+  # - path: "plugins/BlueMap/maps/nether.conf"
+  #   world: "world_nether"
+  # A file that only contains marker-sets (or BlueMap's live markers.json) works too.
+
+filters:
+  include-sets: []          # empty = every marker-set. Otherwise only these marker-set ids.
+  exclude-sets: []          # marker-set ids to ignore
+  include-types: [shape, extrude]   # only area markers make sense (poi/line/html are points or lines)
+  strip-html-from-labels: true      # BlueMap labels may contain HTML; remove the tags
+
+# If regions overlap (a city inside a state) the one with the higher priority wins, and when priorities are
+# equal the SMALLER region wins. Priority is per marker-set. Default is 0. (Avoid dots in ids.)
+set-priorities: {}
+#  states: 0
+#  cities: 10
+
+# ---- Detection --------------------------------------------------------------
+detection:
+  check-interval-ticks: 10          # how often every player is checked (20 ticks = 1 s). 10 is smooth, 20 is cheaper.
+  grid-cell-size: 64                # spatial index cell size in blocks (rounded up to a power of 2). 64 is fine.
+  respect-extrude-height: false     # true = "extrude" markers only count between their min-y and max-y
+  stable-checks: 1                  # a new region must be seen this many checks in a row. 2-3 stops spam on jagged borders.
+  show-leave-when-entering-another: false   # false = walking from state A into B shows only the "enter B" message
+  # Players in these game modes / worlds are NOT tracked: their current visit ends and a new one starts when they come back.
+  ignored-gamemodes: [SPECTATOR]
+  disabled-worlds: []
+  notify-on-join: true              # tell players which region they logged in to (their own mode still applies)
+
+wilderness-name: "the wilderness"   # <other> when you step outside every region
+
+# ---- What the player sees: entering -----------------------------------------
+# Every channel is independent. Turn on any combination.
+enter:
+  chat:
+    enabled: true
+    message: "<gray>You are now entering <gold><name></gold>."     # a list of lines also works
+  title:
+    enabled: true
+    title: "<gold><bold><name>"
+    subtitle: "<gray>Welcome!"
+    fade-in: 10                     # ticks
+    stay: 40
+    fade-out: 10
+  actionbar:                        # the text above the hotbar
+    enabled: false
+    message: "<gold><name>"
+  bossbar:
+    enabled: false
+    title: "<gold><name>"
+    color: YELLOW                   # PINK BLUE RED GREEN YELLOW PURPLE WHITE
+    overlay: PROGRESS               # PROGRESS NOTCHED_6 NOTCHED_10 NOTCHED_12 NOTCHED_20
+    progress: 1.0
+    duration-ticks: 100             # how long it stays
+  sound:
+    enabled: true
+    key: "entity.experience_orb.pickup"   # any vanilla sound id, or one from a resource pack
+    volume: 0.6
+    pitch: 1.2
+
+# ---- What the player sees: leaving -------------------------------------------
+leave:
+  chat:
+    enabled: true
+    message: "<gray>You left <gold><name></gold> and entered <white><other></white>."
+  title:
+    enabled: false
+    title: "<gray><name>"
+    subtitle: "<dark_gray>Leaving..."
+    fade-in: 5
+    stay: 20
+    fade-out: 10
+  actionbar:
+    enabled: false
+    message: "<gray>Leaving <name>"
+  bossbar:
+    enabled: false
+    title: "<gray>Leaving <name>"
+    color: WHITE
+    overlay: PROGRESS
+    progress: 1.0
+    duration-ticks: 60
+  sound:
+    enabled: false
+    key: "block.note_block.bell"
+    volume: 0.5
+    pitch: 0.8
+
+# ---- Per-region customisation -----------------------------------------------
+# Key "set-id" changes a whole marker-set, "set-id/marker-id" changes one marker.
+# Only write what differs; everything else is inherited. 'name' replaces the BlueMap label.
+overrides: {}
+#  states:                          # all markers in the marker-set "states"
+#    enter:
+#      title:
+#        subtitle: "<gray>State border crossed"
+#  states/texas:                    # just the marker "texas" in the set "states"
+#    name: "Texas"          # markers that share a name count as ONE country in history and leaderboards
+#    icon: RED_BANNER         # item shown in the menus - when set, it beats the flag from flags.yml
+#    enter:
+#      title:
+#        title: "<red><bold>Howdy, partner!"
+#      sound:
+#        key: "entity.horse.gallop"
+#        enabled: true
+
+# ---- History (the visit log behind /statemarkers lookup and /statemarkers top) ------
+# Every entry/exit is stored in an SQLite file inside this plugin's folder. Time spent outside every region is
+# stored too (it is the "wilderness"/international waters). Changing the file name needs a server restart.
+history:
+  database-file: "history.db"
+  discard-visits-shorter-than-seconds: 0   # e.g. 3 = ignore border flicker. 0 = keep everything
+  retention-days: 0                        # delete finished visits older than this. 0 = keep forever
+
+# ---- Menus ----------------------------------------------------------------------------
+# All menu TEXTS are in messages.yml. Here: behaviour and looks that are not text.
+gui:
+  date-format: "yyyy-MM-dd HH:mm:ss"       # Java DateTimeFormatter pattern, e.g. "dd.MM.yyyy HH:mm:ss"
+  time-zone: "SYSTEM"                      # or e.g. "Europe/Prague"
+  region-icon: WHITE_BANNER                # item of a country that has no flag in flags.yml (override per region above)
+  wilderness-icon: WATER_BUCKET
+  search-timeout-seconds: 30               # how long a "type in chat" search waits
+  # How the size of a country (the number in the country list / leaderboard) is worked out:
+  #   auto    = the "X blocks" number from the BlueMap marker detail text; if several markers of one country carry the
+  #             SAME detail text (e.g. a script copied the country total into every island), it is counted only once.
+  #             Markers without such a number use their polygon area.
+  #   sum     = add the number of every marker (the old behaviour - inflates countries made of many markers)
+  #   polygon = ignore the detail texts, use the real polygon areas
+  # Check one country with:  /statemarkers size <country>
+  size-mode: auto
+  lookup:
+    newest-first-by-default: true
+    show-wilderness-visits: true           # false = hide time spent outside borders from the visit lists
+    time-frames: ["1h", "24h", "7d", "30d"]  # the time-frame button cycles through these (units: s m h d w)
+
+# ---- Player territory --------------------------------------------------------------------
+# Owners, trusted and forbidden players are assigned in the menus (/statemarkers lookup -> Countries).
+# NOTHING here ever blocks anybody from entering a country - it is information only.
+territory:
+  trusted-can-edit-appearance: true   # may trusted players change a country's name, colour and welcome message? (owners and admins always can)
+  forbidden:
+    title: true                       # show a title to a forbidden player who enters
+    sound: "entity.villager.no"       # sound for them ("" = none)
+
+# ---- BlueMap sync (optional - needs the BlueMap plugin) --------------------------------------
+# Draws marker sets through BlueMap's API:
+#   "Player owned"          countries that have owners (label = name, next line = owners)
+#   "Unions"                countries that belong to a union, drawn with the union's name, colour and owners
+#   "Customised countries"  unowned countries that got a new name or colour
+bluemap:
+  enabled: true
+  # Take the ORIGINAL marker of every country drawn above out of the live map, so a union/owned country really
+  # replaces it (your .conf files are never touched; it is restored when the country is no longer drawn).
+  remove-original-markers: true
+  fill-opacity: 0.35
+  line-width: 3
+  owners-prefix: ""                   # e.g. "Owners: " in front of the owner line
+  owned-set-label: "Player owned"
+  union-set-label: "Unions"
+  custom-set-label: "Customised countries"
+  default-owned-color: "#ff8800"      # used until an owner picks a colour
+  default-union-color: "#3399ff"
+  default-custom-color: "#aaaaaa"
+
+debug: false

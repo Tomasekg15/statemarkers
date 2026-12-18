@@ -1,0 +1,24 @@
+name: StateMarkers
+version: '${project.version}'
+main: dev.statemarkers.StateMarkersPlugin
+api-version: '1.21'
+description: "Announces, records and ranks time spent in BlueMap marker areas (states, countries, ...), with owners, unions and BlueMap sync"
+author: you
+
+# BlueMap is optional: with it, owned countries and unions are drawn on the map; without it everything else still works.
+softdepend: [BlueMap]
+
+# The server downloads this library from Maven Central on first start (needs internet once).
+libraries:
+  - com.typesafe:config:1.4.3
+
+commands:
+  statemarkers:
+    description: "Visit log, leaderboard, unions and notification mode (admins: reload/info/where/size)"
+    usage: /<command> <lookup|top|unions|mode|reload|info|where|size|stateowner>
+    aliases: [smk]
+
+permissions:
+  statemarkers.admin:
+    description: "Look at other players' visit logs, assign owners, edit forbidden lists, create/delete unions, use reload/info/where/size"
+    default: op

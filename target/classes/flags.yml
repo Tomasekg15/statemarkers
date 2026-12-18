@@ -1,0 +1,139 @@
+# ============================================================================
+#  StateMarkers - flags.yml        (run /statemarkers reload after editing)
+#
+#  Every country gets a banner in the menus. One line per flag in the list below:
+#
+#    - "Name, Other name, Other name = base_colour ; pattern:colour, pattern:colour, ..."
+#
+#  Names are compared ignoring capitals and accents ("Česko" = "cesko"), and they are matched against the
+#  country's ORIGINAL name (the one in BlueMap / overrides.<id>.name) AND against its current display name.
+#  Colours: white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black
+#  Patterns (the part after "minecraft:" in the banner pattern ids): stripe_top stripe_bottom stripe_left stripe_right
+#  stripe_center stripe_middle stripe_downright stripe_downleft half_horizontal half_horizontal_bottom half_vertical
+#  half_vertical_right cross straight_cross border circle rhombus square_top_left square_top_right square_bottom_left
+#  square_bottom_right small_stripes gradient bricks creeper skull flower mojang globe piglin ...
+#
+#  HOW TO ADD YOUR OWN (e.g. a nicer flag from https://www.mcgic.com/banner/flags/):
+#   1. On the site, click the flag - it copies a /give command.
+#   2. Paste the WHOLE command after "Name = " and wrap the line in single quotes:
+#
+#    - 'Germany, Německo = /give @p minecraft:red_banner[banner_patterns=[{pattern:"minecraft:stripe_top",color:"black"},{pattern:"minecraft:stripe_bottom",color:"yellow"}]] 1'
+#
+#   3. Save, then /statemarkers reload. Your lines in THIS file always win over the built-in list in the jar,
+#      so you can simply add a line for a country to replace its built-in flag.
+#
+#  A country with an explicit  overrides.<id>.icon  in config.yml uses that item instead of a flag.
+#  The built-in flags below are quick approximations made from simple patterns - replace any you don't like.
+# ============================================================================
+flags:
+  # ---- Europe ----
+  - "Germany, Deutschland, Německo = red ; stripe_top:black, stripe_bottom:yellow"
+  - "France, Francie = white ; stripe_left:blue, stripe_right:red"
+  - "Italy, Italia, Itálie = white ; stripe_left:green, stripe_right:red"
+  - "Spain, España, Španělsko = yellow ; stripe_top:red, stripe_bottom:red"
+  - "Portugal, Portugalsko = red ; half_vertical:green, circle:yellow"
+  - "United Kingdom, UK, Great Britain, Britain, England, Velká Británie, Spojené království = blue ; cross:white, stripe_center:white, stripe_middle:white, straight_cross:red"
+  - "Scotland, Skotsko = blue ; cross:white"
+  - "Ireland, Irsko = white ; stripe_left:green, stripe_right:orange"
+  - "Netherlands, Holland, Nizozemsko = white ; stripe_top:red, stripe_bottom:blue"
+  - "Belgium, Belgie = yellow ; stripe_left:black, stripe_right:red"
+  - "Luxembourg, Lucembursko = white ; stripe_top:red, stripe_bottom:light_blue"
+  - "Switzerland, Švýcarsko = red ; straight_cross:white, border:red"
+  - "Austria, Rakousko = white ; stripe_top:red, stripe_bottom:red"
+  - "Liechtenstein, Lichtenštejnsko = red ; half_horizontal:blue"
+  - "Czechia, Czech Republic, Česko, Česká republika = white ; half_horizontal_bottom:red, stripe_left:blue"
+  - "Slovakia, Slovensko = blue ; stripe_top:white, stripe_bottom:red"
+  - "Poland, Polsko = white ; half_horizontal_bottom:red"
+  - "Hungary, Maďarsko = white ; stripe_top:red, stripe_bottom:green"
+  - "Romania, Rumunsko = yellow ; stripe_left:blue, stripe_right:red"
+  - "Moldova, Moldavsko = yellow ; stripe_left:blue, stripe_right:red, rhombus:brown"
+  - "Andorra = yellow ; stripe_left:blue, stripe_right:red"
+  - "Bulgaria, Bulharsko = green ; stripe_top:white, stripe_bottom:red"
+  - "Greece, Řecko = white ; stripe_top:blue, stripe_middle:blue, stripe_bottom:blue"
+  - "Croatia, Chorvatsko = white ; stripe_top:red, stripe_bottom:blue"
+  - "Serbia, Srbsko = blue ; stripe_top:red, stripe_bottom:white"
+  - "Slovenia, Slovinsko = blue ; stripe_top:white, stripe_bottom:red"
+  - "Bosnia and Herzegovina, Bosnia, Bosna a Hercegovina = blue ; stripe_downright:yellow"
+  - "Montenegro, Černá Hora = red ; border:yellow"
+  - "North Macedonia, Macedonia, Severní Makedonie = red ; cross:yellow, circle:red"
+  - "Albania, Albánie = red ; rhombus:black"
+  - "Ukraine, Ukrajina = yellow ; half_horizontal:blue"
+  - "Belarus, Bělorusko = green ; half_horizontal:red"
+  - "Russia, Russian Federation, Rusko = blue ; stripe_top:white, stripe_bottom:red"
+  - "Lithuania, Litva = green ; stripe_top:yellow, stripe_bottom:red"
+  - "Latvia, Lotyšsko = white ; stripe_top:red, stripe_bottom:red"
+  - "Estonia, Estonsko = black ; stripe_top:blue, stripe_bottom:white"
+  - "Finland, Finsko = white ; stripe_center:blue, stripe_middle:blue"
+  - "Sweden, Švédsko = blue ; stripe_center:yellow, stripe_middle:yellow"
+  - "Norway, Norsko = red ; stripe_center:white, stripe_middle:white, straight_cross:blue"
+  - "Denmark, Dánsko = red ; stripe_center:white, stripe_middle:white"
+  - "Iceland, Island = blue ; stripe_center:white, stripe_middle:white, straight_cross:red"
+  - "Georgia, Gruzie = white ; stripe_center:red, stripe_middle:red"
+  - "Armenia, Arménie = blue ; stripe_top:red, stripe_bottom:orange"
+  - "Azerbaijan, Ázerbájdžán = red ; stripe_top:light_blue, stripe_bottom:green"
+  - "Turkey, Türkiye, Turecko = red ; circle:white"
+  - "Malta = red ; half_vertical:white"
+  - "Vatican City, Vatican, Vatikán = white ; half_vertical:yellow"
+  - "San Marino = light_blue ; half_horizontal:white"
+  - "Monaco = white ; half_horizontal:red"
+  # ---- North & South America ----
+  - "United States, United States of America, USA, US, America, Spojené státy, Spojené státy americké = white ; stripe_top:red, stripe_middle:red, stripe_bottom:red, square_top_left:blue"
+  - "Canada, Kanada = white ; stripe_left:red, stripe_right:red, rhombus:red"
+  - "Mexico, Mexiko = white ; stripe_left:green, stripe_right:red"
+  - "Cuba, Kuba = white ; stripe_top:blue, stripe_middle:blue, stripe_bottom:blue, square_top_left:red"
+  - "Jamaica, Jamajka = green ; cross:yellow"
+  - "Haiti = red ; half_horizontal:blue"
+  - "Costa Rica, Kostarika = white ; stripe_top:blue, stripe_middle:red, stripe_bottom:blue"
+  - "Guatemala = white ; stripe_left:light_blue, stripe_right:light_blue"
+  - "Honduras = white ; stripe_top:light_blue, stripe_bottom:light_blue"
+  - "Brazil, Brasil, Brazílie = green ; rhombus:yellow, circle:blue"
+  - "Argentina = white ; stripe_top:light_blue, stripe_bottom:light_blue"
+  - "Chile = red ; half_horizontal:white, square_top_left:blue"
+  - "Colombia, Kolumbie = blue ; half_horizontal:yellow, stripe_bottom:red"
+  - "Ecuador = blue ; half_horizontal:yellow, stripe_bottom:red"
+  - "Venezuela = blue ; stripe_top:yellow, stripe_bottom:red"
+  - "Peru = white ; stripe_left:red, stripe_right:red"
+  - "Bolivia, Bolívie = yellow ; stripe_top:red, stripe_bottom:green"
+  - "Paraguay = white ; stripe_top:red, stripe_bottom:blue"
+  # ---- Asia ----
+  - "China, Čína = red ; square_top_left:yellow"
+  - "Japan, Japonsko = white ; circle:red"
+  - "South Korea, Korea, Jižní Korea = white ; square_top_left:black, square_top_right:black, square_bottom_left:black, square_bottom_right:black, circle:red"
+  - "Taiwan, Tchaj-wan = red ; square_top_left:blue"
+  - "India, Indie = white ; stripe_top:orange, stripe_bottom:green"
+  - "Pakistan = green ; stripe_left:white"
+  - "Bangladesh, Bangladéš = green ; circle:red"
+  - "Indonesia, Indonésie = white ; half_horizontal:red"
+  - "Singapore, Singapur = white ; half_horizontal:red"
+  - "Thailand, Thajsko = white ; stripe_top:red, stripe_bottom:red, stripe_middle:blue"
+  - "Vietnam = red ; rhombus:yellow"
+  - "Laos = blue ; stripe_top:red, stripe_bottom:red, circle:white"
+  - "Myanmar, Barma = green ; stripe_top:yellow, stripe_bottom:red"
+  - "Mongolia, Mongolsko = blue ; stripe_left:red, stripe_right:red"
+  - "Kazakhstan, Kazachstán = light_blue ; circle:yellow"
+  - "Afghanistan, Afghánistán = red ; stripe_left:black, stripe_right:green"
+  - "Iran, Írán = white ; stripe_top:green, stripe_bottom:red"
+  - "Iraq, Irák = white ; stripe_top:red, stripe_bottom:black"
+  - "Syria, Sýrie = white ; stripe_top:red, stripe_bottom:black"
+  - "Saudi Arabia, Saúdská Arábie = green ; stripe_middle:white"
+  - "Israel, Izrael = white ; stripe_top:blue, stripe_bottom:blue"
+  - "Lebanon, Libanon = white ; stripe_top:red, stripe_bottom:red, circle:green"
+  - "United Arab Emirates, UAE, Spojené arabské emiráty = white ; stripe_top:green, stripe_bottom:black, stripe_left:red"
+  - "Kuwait = white ; stripe_top:green, stripe_bottom:red, stripe_left:black"
+  # ---- Africa ----
+  - "Egypt = white ; stripe_top:red, stripe_bottom:black"
+  - "Libya, Libye = black ; stripe_top:red, stripe_bottom:green"
+  - "Algeria, Alžírsko = white ; half_vertical:green, circle:red"
+  - "Tunisia, Tunisko = red ; circle:white"
+  - "Morocco, Maroko = red ; circle:green"
+  - "Nigeria, Nigérie = white ; stripe_left:green, stripe_right:green"
+  - "Ghana = yellow ; stripe_top:red, stripe_bottom:green"
+  - "Mali = yellow ; stripe_left:green, stripe_right:red"
+  - "Ivory Coast, Côte d'Ivoire, Pobřeží slonoviny = white ; stripe_left:orange, stripe_right:green"
+  - "Ethiopia, Etiopie = yellow ; stripe_top:green, stripe_bottom:red, circle:blue"
+  - "Kenya, Keňa = red ; stripe_top:black, stripe_bottom:green"
+  - "Angola = black ; half_horizontal:red, circle:yellow"
+  - "Madagascar, Madagaskar = red ; half_horizontal_bottom:green, stripe_left:white"
+  # ---- Oceania ----
+  - "Australia, Austrálie = blue ; square_top_left:red, square_bottom_right:white"
+  - "New Zealand, Nový Zéland = blue ; square_top_left:red, square_bottom_right:red"
